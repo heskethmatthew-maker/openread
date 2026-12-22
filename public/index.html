@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F7F6F2">
+<meta name="description" content="Openread reads anything aloud: letters, labels, files and web text, with each word highlighted as it is spoken.">
+<title>Openread</title>
+<meta name="claude:search" content="Openread is a screen reader and text-to-speech reading app. It reads photos of letters and labels, PDFs, files and pasted text aloud, lighting up each word. It has speed controls, simple explanations, translation, large text and high-contrast colours, for low vision, blindness, dyslexia, listening and language learning.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div id="announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+<main id="main" tabindex="-1">
+
+<!-- 1 · Welcome -->
+<section id="view-welcome" class="view" aria-labelledby="welcome-title" hidden>
+  <header class="bar">
+    <div class="brand"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9v6M8 6v12M12 3v18M16 7v10M20 10v4"/></svg></span>Openread</div>
+    <button class="icon-btn outline" data-action="read-screen" aria-label="Read this screen aloud">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+    </button>
+  </header>
+  <div class="stack-8">
+    <h1 id="welcome-title">Let’s set up reading your way</h1>
+    <p class="muted">Pick any that fit you. You can change this at any time.</p>
+  </div>
+  <div class="choices" role="group" aria-label="Reading needs">
+    <button class="choice" data-profile="see" aria-pressed="false"><span><strong>I can’t see the screen well</strong><span>Everything is spoken aloud.</span></span><span class="tick" aria-hidden="true"></span></button>
+    <button class="choice" data-profile="tricky" aria-pressed="false"><span><strong>Reading is tiring or tricky</strong><span>Words light up as they’re read.</span></span><span class="tick" aria-hidden="true"></span></button>
+    <button class="choice" data-profile="hands" aria-pressed="false"><span><strong>I want to listen on the go</strong><span>Turn articles and PDFs into audio.</span></span><span class="tick" aria-hidden="true"></span></button>
+    <button class="choice" data-profile="lang" aria-pressed="false"><span><strong>I’m reading in a new language</strong><span>Slow speech and tap-to-translate.</span></span><span class="tick" aria-hidden="true"></span></button>
+  </div>
+  <div class="spacer"></div>
+  <div class="stack-10">
+    <button class="btn primary" data-action="finish-welcome" id="welcome-cta">Skip for now</button>
+    <button class="btn outline" data-action="voice-command">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+      Set up by talking instead
+    </button>
+  </div>
+</section>
+
+<!-- 2 · Home -->
+<section id="view-home" class="view has-nav" aria-labelledby="home-title" hidden>
+  <div class="stack-4">
+    <p class="muted" id="greeting">Hello</p>
+    <h1 id="home-title">What would you like to hear?</h1>
+  </div>
+  <div class="tiles">
+    <button class="tile primary" data-action="scan">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3.5"/></svg>
+      <span><strong>Scan text</strong><span>Letters, labels, signs</span></span>
+    </button>
+    <button class="tile" data-action="read-screen">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10 6h4M9 11h6M9 14h6M9 17h3"/></svg>
+      <span><strong>Read screen</strong><span>Read all, or touch to hear</span></span>
+    </button>
+    <button class="tile" data-action="open-file">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>
+      <span><strong>Open a file</strong><span>PDF, photo, text</span></span>
+    </button>
+    <button class="tile" data-action="paste">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="4" rx="1"/><path d="M7 5H5v16h14V5h-2M9 12h6M9 16h4"/></svg>
+      <span><strong>Paste text</strong><span>From anywhere</span></span>
+    </button>
+  </div>
+  <div class="stack-10" id="resume-block" hidden>
+    <h2>Pick up where you left off</h2>
+    <a class="resume" href="#reading" data-action="resume">
+      <span class="round-dark" aria-hidden="true"><svg viewBox="0 0 24 24" class="fill"><path d="M8 5v14l11-7z"/></svg></span>
+      <span class="resume-text">
+        <strong id="resume-title">Document</strong>
+        <span class="muted small" id="resume-meta"></span>
+        <span class="track"><span class="fill-bar" id="resume-bar"></span></span>
+      </span>
+    </a>
+  </div>
+  <button class="btn dark pill push-down" data-action="voice-command" id="mic-btn">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+    <span id="mic-label">Say “Read this to me”</span>
+  </button>
+  <input type="file" id="scan-input" accept="image/*" capture="environment" hidden>
+  <input type="file" id="file-input" accept=".txt,.md,.html,.htm,.pdf,text/plain,text/html,application/pdf,image/*" hidden>
+</section>
+
+<!-- 3 · Now reading -->
+<section id="view-reading" class="view" aria-labelledby="reading-title" hidden>
+  <header class="bar">
+    <a class="icon-btn" href="#home" aria-label="Back to home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <h1 id="reading-title" class="bar-title">Reading</h1>
+    <a class="icon-btn" href="#voice-display" aria-label="Voice and display settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></a>
+  </header>
+  <article id="doc" class="doc" tabindex="0" aria-label="Document text. Tap a word to start reading from it."></article>
+  <div class="stack-6">
+    <div class="track big" aria-hidden="true"><span class="fill-bar" id="progress-bar"></span></div>
+    <div class="row-between small muted"><span id="progress-label">0% read</span><span id="words-left"></span></div>
+  </div>
+  <div class="transport">
+    <button class="round outline" data-action="prev" aria-label="Previous sentence"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6l-8 6 8 6zM6 6v12"/></svg></button>
+    <button class="round play" data-action="toggle" id="play-btn" aria-label="Play">
+      <svg viewBox="0 0 24 24" class="fill icon-play" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+      <svg viewBox="0 0 24 24" class="fill icon-pause" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+    </button>
+    <button class="round outline" data-action="next" aria-label="Next sentence"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6l8 6-8 6zM18 6v12"/></svg></button>
+  </div>
+  <div class="card row-between speed">
+    <span class="label">Speed</span>
+    <div class="row-6">
+      <button class="square" data-action="slower" aria-label="Slower">−</button>
+      <span id="speed-label" class="speed-value" aria-live="polite">1×</span>
+      <button class="square" data-action="faster" aria-label="Faster">+</button>
+    </div>
+  </div>
+  <div class="tools">
+    <button class="chip" data-action="text-size">Text size</button>
+    <button class="chip" data-action="explain">Explain</button>
+    <button class="chip" data-action="translate">Translate</button>
+  </div>
+</section>
+
+<!-- 4 · Voice & display -->
+<section id="view-voice-display" class="view" aria-labelledby="settings-title" hidden>
+  <header class="bar">
+    <a class="icon-btn" href="#home" aria-label="Back to home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <h1 id="settings-title" class="bar-title left">Voice &amp; display</h1>
+  </header>
+  <section class="stack-10" aria-labelledby="h-voice">
+    <h2 class="eyebrow" id="h-voice">Voice</h2>
+    <div class="card voice-card">
+      <span class="grow"><strong id="voice-name">Voice</strong><span class="muted small" id="voice-desc">Finding a voice…</span></span>
+      <button class="icon-btn outline" data-action="voice-sample" aria-label="Play a sample of the Claude voice"><svg viewBox="0 0 24 24" class="fill" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+      <button class="soft-btn" data-action="change-voice" aria-expanded="false" aria-controls="voice-picker">Change</button>
+    </div>
+    <div class="card" id="voice-picker" hidden>
+      <label for="voice-select" class="label">Choose a voice</label>
+      <select id="voice-select"></select>
+    </div>
+    <div class="card stack-10">
+      <label for="rate" class="row-between label"><span>Speaking speed</span><span class="accent" id="rate-value">1×</span></label>
+      <input id="rate" type="range" min="0.5" max="3" step="0.25" value="1">
+      <div class="row-between small muted" aria-hidden="true"><span>Slow</span><span>Fast</span></div>
+    </div>
+  </section>
+  <section class="stack-10" aria-labelledby="h-while">
+    <h2 class="eyebrow" id="h-while">While reading</h2>
+    <div class="card list">
+      <button role="switch" class="switch-row" data-setting="touch" aria-checked="false"><span>Speak what I touch</span><span class="switch" aria-hidden="true"></span></button>
+      <button role="switch" class="switch-row" data-setting="highlight" aria-checked="true"><span>Highlight each word</span><span class="switch" aria-hidden="true"></span></button>
+      <button role="switch" class="switch-row" data-setting="describe" aria-checked="true"><span>Describe pictures</span><span class="switch" aria-hidden="true"></span></button>
+    </div>
+    <div class="card">
+      <label for="translate-to" class="label">Translate into</label>
+      <select id="translate-to">
+        <option>English</option><option>Arabic</option><option>Bengali</option><option>Chinese (Simplified)</option>
+        <option>French</option><option>German</option><option>Hindi</option><option>Italian</option>
+        <option>Japanese</option><option>Polish</option><option>Portuguese</option><option>Punjabi</option>
+        <option>Romanian</option><option>Spanish</option><option>Turkish</option><option>Ukrainian</option><option>Urdu</option><option>Welsh</option>
+      </select>
+    </div>
+  </section>
+  <section class="stack-10" aria-labelledby="h-colours">
+    <h2 class="eyebrow" id="h-colours">Colours</h2>
+    <div class="themes" role="radiogroup" aria-labelledby="h-colours">
+      <button role="radio" class="theme theme-light" data-theme-choice="light" aria-checked="true">Light</button>
+      <button role="radio" class="theme theme-dark" data-theme-choice="dark" aria-checked="false">Dark</button>
+      <button role="radio" class="theme theme-yellow" data-theme-choice="yellow" aria-checked="false">Yellow</button>
+    </div>
+  </section>
+  <button class="btn outline push-down" data-action="practise">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5a2 2 0 0 1 4 0v5l4 1a2 2 0 0 1 1.5 2.3L17.5 19a2 2 0 0 1-2 1.6H11a2 2 0 0 1-1.6-.8L6 15.5a1.6 1.6 0 0 1 2.4-2.1L9 14"/></svg>
+    Practise gestures
+  </button>
+</section>
+
+</main>
+
+<nav class="tabbar" aria-label="Main" id="tabbar" hidden>
+  <a href="#home" data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+  <a href="#reading" data-tab="reading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h14"/></svg>Reading</a>
+  <a href="#voice-display" data-tab="voice-display"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Settings</a>
+</nav>
+
+<!-- Dialogs -->
+<dialog id="paste-dialog" aria-labelledby="paste-title">
+  <form method="dialog" class="stack-10">
+    <h2 id="paste-title">Paste or type text</h2>
+    <label for="paste-text" class="visually-hidden">Text to read</label>
+    <textarea id="paste-text" rows="8"></textarea>
+    <div class="row-6 end">
+      <button class="btn outline small-btn" value="cancel">Cancel</button>
+      <button class="btn primary small-btn" value="read">Read it</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="answer-dialog" aria-labelledby="answer-title">
+  <form method="dialog" class="stack-10">
+    <h2 id="answer-title">Explain</h2>
+    <p id="answer-text" class="answer" aria-live="polite"></p>
+    <div class="row-6 end">
+      <button class="btn outline small-btn" type="button" data-action="answer-again">Say again</button>
+      <button class="btn primary small-btn" value="close">Done</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="practise-dialog" aria-labelledby="practise-title">
+  <form method="dialog" class="stack-10">
+    <h2 id="practise-title">Practise gestures</h2>
+    <p class="muted">Try these on the pad below. Each one is also a button on screen, so you never have to use gestures.</p>
+    <ul class="gesture-list">
+      <li><strong>Swipe right</strong>: next sentence</li>
+      <li><strong>Swipe left</strong>: previous sentence</li>
+      <li><strong>Double tap</strong>: play or pause</li>
+    </ul>
+    <div id="gesture-pad" class="gesture-pad" tabindex="0" role="application" aria-label="Gesture practice pad. Swipe or double tap here.">Gesture pad</div>
+    <p id="gesture-result" class="label" aria-live="assertive"></p>
+    <div class="row-6 end"><button class="btn primary small-btn" value="close">Done</button></div>
+  </form>
+</dialog>
+
+<div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>
