@@ -2,6 +2,7 @@
   "name": "openread",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "description": "A screen reader anyone can use: spoken reading with word highlighting, camera scanning, explain and translate.",
   "type": "module",
   "scripts": {

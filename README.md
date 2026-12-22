@@ -38,6 +38,7 @@ the downloaded file: device voice, on-device photo reading, no Explain or Transl
 It uses `claude-opus-5-6` (which needs 30-day data retention); set `OPENREAD_MODEL` to change it. It listens on
 this machine only. The endpoints have no sign-in or rate limit, so add both before setting `HOST` to expose it.
 
-## Third-party parts
+## Licence
 
-pdf.js, Tesseract.js and Tesseract language data (Apache 2.0); Atkinson Hyperlegible (SIL Open Font License).
+Openread's own code is under the [MIT licence](LICENSE). The parts it includes keep their own licences, copied in
+`public/licences/`: pdf.js, Tesseract.js and Tesseract language data (Apache 2.0), and the Atkinson Hyperlegible font.
