@@ -2,6 +2,9 @@
 
 A reading app for anyone: it reads photos, PDFs, files and pasted text aloud and lights up each word.
 
+Open it: https://heskethmatthew-maker.github.io/openread/  
+Download it as one file: https://heskethmatthew-maker.github.io/openread/openread.html (save the page, then double-click it)
+
 | | Web version (claude.ai) | Downloaded file (`dist/openread.html`) |
 |---|---|---|
 | Voice | Claude voice where offered, otherwise the device's | The device's voice |
@@ -18,6 +21,12 @@ a native accessibility service.
     npm install
     npm run build    # writes public/vendor/ and dist/openread.html
     npm test
+
+## Publishing
+
+Every push to `main` is tested, built and published to GitHub Pages by `.github/workflows/pages.yml`.
+In the repository's Settings > Pages, Source must be set to "GitHub Actions". The Pages version behaves like
+the downloaded file: device voice, on-device photo reading, no Explain or Translate.
 
 ## Run your own copy (optional)
 
