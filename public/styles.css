@@ -191,7 +191,7 @@ textarea { width: 100%; padding: 12px; border-radius: 12px; border: 2px solid va
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
 
 /* Android and iPhone apps: these need a browser or Claude */
-[data-native] :is([data-action="voice-command"], [data-action="explain"], [data-action="translate"], #translate-card) { display: none; }
+[data-native] :is([data-action="voice-command"], [data-action="explain"], [data-action="translate"], [data-setting="describe"], #translate-card) { display: none; }
 [data-native] .tools { grid-template-columns: minmax(0, 1fr); }
 .footer-link { text-align: center; }
 .footer-link a { display: inline-block; padding: 12px; }

@@ -38,6 +38,14 @@ the downloaded file: device voice, on-device photo reading, no Explain or Transl
 It uses `claude-opus-5-6` (which needs 30-day data retention); set `OPENREAD_MODEL` to change it. It listens on
 this machine only. The endpoints have no sign-in or rate limit, so add both before setting `HOST` to expose it.
 
+## Android and iPhone apps
+
+`android/` and `ios/` hold the store apps, made with [Capacitor](https://capacitorjs.com). They contain the same app
+with its files built in, and speak with the phone's own voices. `npm run apps` (Node 24+) builds the app and copies it into both.
+`.github/workflows/apps.yml` builds them on every change and tries them on simulated phones.
+Text, images and answers for the store forms are in `store/`. Raise `versionCode` in `android/app/build.gradle`,
+or `CURRENT_PROJECT_VERSION` in the Xcode project, before each new upload.
+
 ## Licence
 
 Openread's own code is under the [MIT licence](LICENSE). The parts it includes keep their own licences, copied in
