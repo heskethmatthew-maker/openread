@@ -189,3 +189,11 @@ textarea { width: 100%; padding: 12px; border-radius: 12px; border: 2px solid va
 .toast[hidden] { display: none; }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+
+/* Android and iPhone apps: these need a browser or Claude */
+[data-native] :is([data-action="voice-command"], [data-action="explain"], [data-action="translate"], #translate-card) { display: none; }
+[data-native] .tools { grid-template-columns: minmax(0, 1fr); }
+.footer-link { text-align: center; }
+.footer-link a { display: inline-block; padding: 12px; }
+.prose { max-width: 640px; margin: 0 auto; padding: max(24px, env(safe-area-inset-top)) 20px 48px; }
+.prose h2 { margin: 28px 0 8px; } .prose p { margin: 12px 0; } .prose li { margin: 6px 0; }

@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { tokenize, sentenceStarts, sentenceAround, wordAtChar } from "../public/text.js";
 import { pickDeviceVoice } from "../public/speech.js";
+import { installAndroidSpeech, nameVoices } from "../native/android-speech.js";
 import { createServer } from "../server.js";
 
 const TEXT = "Hello there. Bring this letter.\n\nThank you";
@@ -46,4 +47,38 @@ test("server serves the app and rejects bad input", async (t) => {
   assert.equal((await post("/api/explain", {})).status, 400);
   assert.equal((await post("/api/scan", { mediaType: "image/svg+xml", data: "x" })).status, 415);
   assert.equal((await post("/api/toString", {})).status, 404);
+});
+
+test("Android: offline voices are numbered and keep their place in the phone's list", () => {
+  const v = (voiceURI, localService) => ({ name: "English United Kingdom", lang: "en-GB", voiceURI, localService });
+  const named = nameVoices([v("en-gb-x-gba-network", false), v("en-gb-x-gba-local", true), v("en-gb-x-rjs-local", true)]);
+  assert.deepEqual(named.map((x) => [x.name, x.index]), [["English United Kingdom 1", 1], ["English United Kingdom 2", 2]]);
+  assert.equal(pickDeviceVoice(named).voiceURI, "en-gb-x-rjs-local");
+});
+
+test("Android: words, endings and cancelled speech reach the right utterance", async () => {
+  let range;
+  const calls = [];
+  const tts = {
+    addListener: (_, f) => (range = f), getSupportedVoices: async () => ({ voices: [] }), stop: async () => calls.push("stop"),
+    speak: () => new Promise((res) => calls.push(res)),
+  };
+  const page = {};
+  const synth = installAndroidSpeech(tts, page);
+  const log = [];
+  const say = (name) => {
+    const u = new page.SpeechSynthesisUtterance(name);
+    u.onend = () => log.push(`${name} end`);
+    u.onboundary = (e) => log.push(`${name} ${e.charIndex}`);
+    synth.speak(u);
+  };
+  say("a");
+  range({ start: 4 });
+  synth.cancel();
+  range({ start: 9 });
+  say("b");
+  calls[0](); // the cancelled one finishing late changes nothing
+  calls[2]();
+  await new Promise(setImmediate);
+  assert.deepEqual(log, ["a 4", "b end"]);
 });

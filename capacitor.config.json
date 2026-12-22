@@ -1,0 +1,8 @@
+{
+  "appId": "io.github.heskethmatthewmaker.openread",
+  "appName": "Openread",
+  "webDir": "www",
+  "backgroundColor": "#F7F6F2",
+  "ios": { "includePlugins": [], "contentInset": "never" },
+  "android": { "includePlugins": ["@capacitor-community/text-to-speech"] }
+}

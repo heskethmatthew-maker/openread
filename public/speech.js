@@ -6,6 +6,8 @@
 import { tokenize, sentenceStarts, sentenceAround, wordAtChar } from "./text.js";
 
 const MALE_HINTS = /\b(daniel|arthur|george|oliver|ryan|thomas|harry|james|alfie|malcolm|william|male|man|guy)\b/i;
+// Android voices have codes, not names. These are its British male ones.
+const ANDROID_MALE = /en-gb-x-(rjs|gbb|gbd)/i;
 const FEMALE_HINTS = /\b(female|woman|serena|kate|martha|stephanie|libby|sonia|maisie|hazel|susan|fiona|moira|tessa|karen|samantha)\b/i;
 const NATURAL_HINTS = /(natural|neural|enhanced|premium|online|wavenet|studio)/i;
 const CLAUDE_BATCH = 40; // sentences handed to the Claude voice at a time
@@ -37,7 +39,7 @@ export function pickDeviceVoice(voices) {
     let s = 0;
     if (lang === "en-gb") s += 100;
     else if (lang.startsWith("en")) s += 40;
-    if (MALE_HINTS.test(v.name)) s += 30;
+    if (MALE_HINTS.test(v.name) || ANDROID_MALE.test(v.voiceURI)) s += 30;
     if (FEMALE_HINTS.test(v.name)) s -= 30;
     if (NATURAL_HINTS.test(v.name)) s += 15;
     if (/compact|eloquence/i.test(v.name)) s -= 10;

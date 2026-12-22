@@ -8,15 +8,21 @@
   "scripts": {
     "start": "node server.js",
     "build": "node build.js",
+    "apps": "node build.js && cap sync",
     "test": "node --test"
   },
   "engines": {
     "node": ">=20"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.24.0"
+    "@anthropic-ai/sdk": "^1.24.0",
+    "@capacitor-community/text-to-speech": "^9.0.0",
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/ios": "^9.2.0"
   },
   "devDependencies": {
+    "@capacitor/cli": "^9.2.0",
     "@fontsource/atkinson-hyperlegible": "^5.3.1",
     "@tesseract.js-data/eng": "^1.0.0",
     "esbuild": "^0.28.2",

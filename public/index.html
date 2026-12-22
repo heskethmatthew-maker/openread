@@ -9,9 +9,7 @@
 <meta name="claude:search" content="Openread is a screen reader and text-to-speech reading app. It reads photos of letters and labels, PDFs, files and pasted text aloud, lighting up each word. It has speed controls, simple explanations, translation, large text and high-contrast colours, for low vision, blindness, dyslexia, listening and language learning.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vendor/fonts.css">
 <link rel="stylesheet" href="styles.css">
 <script type="module" src="app.js"></script>
 </head>
@@ -157,7 +155,7 @@
       <button role="switch" class="switch-row" data-setting="highlight" aria-checked="true"><span>Highlight each word</span><span class="switch" aria-hidden="true"></span></button>
       <button role="switch" class="switch-row" data-setting="describe" aria-checked="true"><span>Describe pictures</span><span class="switch" aria-hidden="true"></span></button>
     </div>
-    <div class="card">
+    <div class="card" id="translate-card">
       <label for="translate-to" class="label">Translate into</label>
       <select id="translate-to">
         <option>English</option><option>Arabic</option><option>Bengali</option><option>Chinese (Simplified)</option>
@@ -179,6 +177,7 @@
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5a2 2 0 0 1 4 0v5l4 1a2 2 0 0 1 1.5 2.3L17.5 19a2 2 0 0 1-2 1.6H11a2 2 0 0 1-1.6-.8L6 15.5a1.6 1.6 0 0 1 2.4-2.1L9 14"/></svg>
     Practise gestures
   </button>
+  <p class="footer-link"><a href="privacy.html">Privacy</a></p>
 </section>
 
 </main>

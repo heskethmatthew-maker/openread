@@ -203,6 +203,14 @@ textarea { width: 100%; padding: 12px; border-radius: 12px; border: 2px solid va
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
 
+/* Android and iPhone apps: these need a browser or Claude */
+[data-native] :is([data-action="voice-command"], [data-action="explain"], [data-action="translate"], #translate-card) { display: none; }
+[data-native] .tools { grid-template-columns: minmax(0, 1fr); }
+.footer-link { text-align: center; }
+.footer-link a { display: inline-block; padding: 12px; }
+.prose { max-width: 640px; margin: 0 auto; padding: max(24px, env(safe-area-inset-top)) 20px 48px; }
+.prose h2 { margin: 28px 0 8px; } .prose p { margin: 12px 0; } .prose li { margin: 6px 0; }
+
 </style>
 </head>
 <body>
@@ -347,7 +355,7 @@ textarea { width: 100%; padding: 12px; border-radius: 12px; border: 2px solid va
       <button role="switch" class="switch-row" data-setting="highlight" aria-checked="true"><span>Highlight each word</span><span class="switch" aria-hidden="true"></span></button>
       <button role="switch" class="switch-row" data-setting="describe" aria-checked="true"><span>Describe pictures</span><span class="switch" aria-hidden="true"></span></button>
     </div>
-    <div class="card">
+    <div class="card" id="translate-card">
       <label for="translate-to" class="label">Translate into</label>
       <select id="translate-to">
         <option>English</option><option>Arabic</option><option>Bengali</option><option>Chinese (Simplified)</option>
@@ -369,6 +377,7 @@ textarea { width: 100%; padding: 12px; border-radius: 12px; border: 2px solid va
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5a2 2 0 0 1 4 0v5l4 1a2 2 0 0 1 1.5 2.3L17.5 19a2 2 0 0 1-2 1.6H11a2 2 0 0 1-1.6-.8L6 15.5a1.6 1.6 0 0 1 2.4-2.1L9 14"/></svg>
     Practise gestures
   </button>
+  <p class="footer-link"><a href="https://heskethmatthew-maker.github.io/openread/privacy.html">Privacy</a></p>
 </section>
 
 </main>
@@ -743,6 +752,7 @@ function titleFrom(text, fallback = "Pasted text") {
 
 // public/speech.js
 var MALE_HINTS = /\b(daniel|arthur|george|oliver|ryan|thomas|harry|james|alfie|malcolm|william|male|man|guy)\b/i;
+var ANDROID_MALE = /en-gb-x-(rjs|gbb|gbd)/i;
 var FEMALE_HINTS = /\b(female|woman|serena|kate|martha|stephanie|libby|sonia|maisie|hazel|susan|fiona|moira|tessa|karen|samantha)\b/i;
 var NATURAL_HINTS = /(natural|neural|enhanced|premium|online|wavenet|studio)/i;
 var CLAUDE_BATCH = 40;
@@ -783,7 +793,7 @@ function pickDeviceVoice(voices2) {
     let s = 0;
     if (lang === "en-gb") s += 100;
     else if (lang.startsWith("en")) s += 40;
-    if (MALE_HINTS.test(v.name)) s += 30;
+    if (MALE_HINTS.test(v.name) || ANDROID_MALE.test(v.voiceURI)) s += 30;
     if (FEMALE_HINTS.test(v.name)) s -= 30;
     if (NATURAL_HINTS.test(v.name)) s += 15;
     if (/compact|eloquence/i.test(v.name)) s -= 10;

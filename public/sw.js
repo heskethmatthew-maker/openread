@@ -1,7 +1,7 @@
 // Keeps the app working offline. Network first, so updates arrive straight away;
 // the saved copy is used only when there is no connection.
-const CACHE = "openread-v1";
-const FILES = ["./", "index.html", "styles.css", "app.js", "speech.js", "text.js", "manifest.webmanifest", "icons/icon.svg"];
+const CACHE = "openread-v2";
+const FILES = ["./", "index.html", "styles.css", "vendor/fonts.css", "privacy.html", "app.js", "speech.js", "text.js", "assistant.js", "manifest.webmanifest", "icons/icon.svg"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));

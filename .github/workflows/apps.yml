@@ -1,0 +1,86 @@
+# Builds the Android and iPhone apps and tries them on simulated phones.
+# Downloads are at the bottom of each run's page. Nothing here is sent to a store.
+name: Build the store apps
+
+on:
+  push:
+    branches: [main]
+    paths: ["public/**", "native/**", "android/**", "ios/**", "test/**", "build.js", "package*.json", "capacitor.config.json", ".github/workflows/apps.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21, cache: gradle }
+      - run: npm ci
+      - run: npm test
+      - run: npm run apps
+      - run: ./gradlew --no-daemon assembleDebug bundleRelease
+        working-directory: android
+      - name: Allow the emulator to use hardware acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Use the app on a simulated phone
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_7
+          disable-animations: true
+          script: |
+            adb install android/app/build/outputs/apk/debug/app-debug.apk
+            node native/android-smoke.js
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: android-screens, path: smoke, if-no-files-found: ignore }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: openread-android
+          path: |
+            android/app/build/outputs/apk/debug/app-debug.apk
+            android/app/build/outputs/bundle/release/app-release.aab
+
+  iphone:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm run apps
+      - name: Build for the simulator
+        run: |
+          xcodebuild -version
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO -quiet build
+      - name: Build for real iPhones, unsigned
+        run: |
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -sdk iphoneos \
+            -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO -quiet build
+      - name: Open the app on a simulated iPhone
+        run: |
+          id=$(xcrun simctl list devices available -j | node -e 'const d=Object.values(JSON.parse(require("fs").readFileSync(0)).devices).flat().filter(x=>x.name.startsWith("iPhone"));console.log(d.at(-1).udid)')
+          xcrun simctl boot "$id"
+          xcrun simctl bootstatus "$id" -b
+          xcrun simctl install "$id" build/Build/Products/Debug-iphonesimulator/App.app
+          xcrun simctl launch "$id" io.github.heskethmatthewmaker.openread
+          sleep 15
+          mkdir -p smoke
+          xcrun simctl io "$id" screenshot smoke/iphone.png
+          xcrun simctl spawn "$id" launchctl list | grep heskethmatthewmaker
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: iphone-screens, path: smoke, if-no-files-found: ignore }
